@@ -1,0 +1,62 @@
+<div class="game-page">
+  <div class="game-bg"></div>
+  <div class="game-wrapper animate-fade-up">
+
+    <div class="game-header">
+      <a routerLink="/" class="back-btn">← Back</a>
+      <h1 class="game-title">🃏 Memory Cards</h1>
+      <div class="score-badge">{{moves}} Moves</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-label">Moves</span>
+        <span class="stat-val">{{moves}}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Time</span>
+        <span class="stat-val">{{formatTime(timer)}}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Matches</span>
+        <span class="stat-val cyan">{{matches}}/8</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Best</span>
+        <span class="stat-val gold">{{bestTime ? formatTime(bestTime) : '--'}}</span>
+      </div>
+    </div>
+
+    <!-- Win Screen -->
+    <div class="win-screen" *ngIf="gameOver">
+      <div class="win-icon">🎉</div>
+      <h2>You Won!</h2>
+      <div class="win-stats">
+        <span>⏱ {{formatTime(timer)}}</span>
+        <span>🎯 {{moves}} moves</span>
+      </div>
+      <div class="new-best" *ngIf="isNewBest">🏆 New Best Time!</div>
+      <button class="restart-btn" (click)="restart()">🔄 Play Again</button>
+    </div>
+
+    <!-- Board -->
+    <div class="card-grid" *ngIf="!gameOver">
+      <div
+        class="mem-card"
+        *ngFor="let card of cards"
+        [class.flipped]="card.flipped || card.matched"
+        [class.matched]="card.matched"
+        (click)="flipCard(card)">
+        <div class="card-inner">
+          <div class="card-front">❓</div>
+          <div class="card-back">{{card.emoji}}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" *ngIf="!gameOver">
+      <button class="restart-btn" (click)="restart()">🔄 Restart</button>
+    </div>
+
+  </div>
+</div>

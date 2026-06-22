@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <div class="logo">🎮 GAMEVERSE</div>
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+    <a routerLink="/leaderboard" routerLinkActive="active">Leaderboard</a>
+    <a routerLink="/profile" routerLinkActive="active" *ngIf="isLoggedIn">Profile</a>
+    <a routerLink="/admin" routerLinkActive="active" *ngIf="isAdmin" class="admin-link">🔐 Admin</a>
+    <a routerLink="/login" routerLinkActive="active" *ngIf="!isLoggedIn">Login</a>
+    <a routerLink="/signup" routerLinkActive="active" *ngIf="!isLoggedIn">Signup</a>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,64 @@
+<div class="game-page">
+  <div class="game-bg"></div>
+  <div class="game-wrapper animate-fade-up">
+
+    <div class="game-header">
+      <a routerLink="/" class="back-btn">← Back</a>
+      <h1 class="game-title">🔨 Whack-a-Mole</h1>
+      <div class="score-badge">{{score}} pts</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-label">Score</span>
+        <span class="stat-val red">{{score}}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Time</span>
+        <span class="stat-val" [class.urgent]="timeLeft <= 10">{{timeLeft}}s</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Best</span>
+        <span class="stat-val gold">{{best}}</span>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="start-screen" *ngIf="!gameStarted && !gameOver">
+      <div class="start-icon">🦔</div>
+      <h2>Whack-a-Mole</h2>
+      <p>Click the moles as fast as you can! You have 30 seconds.</p>
+      <button class="play-btn" (click)="startGame()">▶ Start Game</button>
+    </div>
+
+    <!-- Game Over -->
+    <div class="start-screen" *ngIf="gameOver">
+      <div class="start-icon">🏁</div>
+      <h2>Time's Up!</h2>
+      <div class="final-score">{{score}} moles whacked!</div>
+      <div class="new-best" *ngIf="isNewBest">🏆 New Best Score!</div>
+      <button class="play-btn" (click)="startGame()">🔄 Play Again</button>
+    </div>
+
+    <!-- Game Grid -->
+    <div class="mole-grid" *ngIf="gameStarted">
+      <div
+        class="hole"
+        *ngFor="let active of holes; let i = index"
+        [class.active]="active"
+        [class.hit]="lastHit === i"
+        (click)="whack(i)">
+        <div class="mole-wrap">
+          <span class="mole">🦔</span>
+        </div>
+        <div class="hole-base"></div>
+      </div>
+    </div>
+
+    <!-- Timer bar -->
+    <div class="timer-bar" *ngIf="gameStarted">
+      <div class="timer-fill" [style.width.%]="(timeLeft / 30) * 100" [class.urgent]="timeLeft <= 10"></div>
+    </div>
+
+  </div>
+</div>

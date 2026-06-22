@@ -1,0 +1,39 @@
+<div class="game-container">
+  <div class="game-header">
+    <a routerLink="/" class="back-btn">← Back</a>
+    <h1 class="game-title">🐦 Flappy Bird</h1>
+  </div>
+
+  <div class="game-body">
+    <canvas #gameCanvas width="500" height="400"></canvas>
+
+    <div class="game-info" *ngIf="!gameStarted && !gameOver">
+      <h2>Ready to Fly?</h2>
+      <p>Click or press any key to jump</p>
+      <p class="hint">Best Score: <strong>{{bestScore}}</strong></p>
+      <button class="btn-primary" (click)="startGame()">Start Game</button>
+    </div>
+
+    <div class="game-over" *ngIf="gameOver">
+      <h2 *ngIf="isNewBest" class="new-best">🎉 New Best!</h2>
+      <h2 *ngIf="!isNewBest">Game Over!</h2>
+      <div class="score-display">
+        <p>Score: <strong>{{score}}</strong></p>
+        <p>Best: <strong>{{bestScore}}</strong></p>
+      </div>
+      <button class="btn-restart" (click)="restartGame()">Play Again</button>
+      <a routerLink="/" class="btn-home">Home</a>
+    </div>
+  </div>
+
+  <div class="game-stats">
+    <div class="stat-item">
+      <span class="label">Score</span>
+      <span class="value">{{score}}</span>
+    </div>
+    <div class="stat-item">
+      <span class="label">Best</span>
+      <span class="value">{{bestScore}}</span>
+    </div>
+  </div>
+</div>

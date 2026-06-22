@@ -1,0 +1,88 @@
+<div class="game-page">
+  <div class="game-bg"></div>
+
+  <div class="game-wrapper animate-fade-up">
+
+    <!-- Header -->
+    <div class="game-header">
+      <a routerLink="/" class="back-btn">← Back</a>
+      <h1 class="game-title">🐍 Snake</h1>
+      <div class="score-badge">Score: {{score}}</div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-label">Score</span>
+        <span class="stat-val">{{score}}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Best</span>
+        <span class="stat-val best">{{bestScore}}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Level</span>
+        <span class="stat-val">{{level}}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Length</span>
+        <span class="stat-val">{{snake.length}}</span>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-wrapper">
+      <canvas #gameCanvas width="400" height="400"></canvas>
+
+      <!-- Overlay: Start -->
+      <div class="overlay" *ngIf="!gameStarted && !gameOver">
+        <div class="overlay-icon">🐍</div>
+        <h2>Snake Game</h2>
+        <p>Use arrow keys to control the snake</p>
+        <button class="play-btn" (click)="startGame()">▶ Start Game</button>
+      </div>
+
+      <!-- Overlay: Game Over -->
+      <div class="overlay game-over-overlay" *ngIf="gameOver">
+        <div class="overlay-icon">💀</div>
+        <h2>Game Over!</h2>
+        <div class="final-score">Score: {{score}}</div>
+        <div class="new-best" *ngIf="isNewBest">🎉 New Best Score!</div>
+        <button class="play-btn" (click)="restartGame()">🔄 Play Again</button>
+        <a routerLink="/leaderboard" class="lb-link">View Leaderboard</a>
+      </div>
+
+      <!-- Overlay: Paused -->
+      <div class="overlay" *ngIf="paused && gameStarted && !gameOver">
+        <div class="overlay-icon">⏸️</div>
+        <h2>Paused</h2>
+        <button class="play-btn" (click)="togglePause()">▶ Resume</button>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-row">
+      <button class="ctrl-btn" (click)="startGame()" *ngIf="!gameStarted && !gameOver">▶ Start</button>
+      <button class="ctrl-btn pause-btn" (click)="togglePause()" *ngIf="gameStarted && !gameOver">
+        {{paused ? '▶ Resume' : '⏸ Pause'}}
+      </button>
+      <button class="ctrl-btn restart-btn" (click)="restartGame()" *ngIf="gameStarted || gameOver">🔄 Restart</button>
+    </div>
+
+    <!-- Mobile D-Pad -->
+    <div class="dpad">
+      <div class="dpad-row">
+        <button class="dpad-btn" (click)="setDir(0,-1)">▲</button>
+      </div>
+      <div class="dpad-row">
+        <button class="dpad-btn" (click)="setDir(-1,0)">◀</button>
+        <div class="dpad-center">●</div>
+        <button class="dpad-btn" (click)="setDir(1,0)">▶</button>
+      </div>
+      <div class="dpad-row">
+        <button class="dpad-btn" (click)="setDir(0,1)">▼</button>
+      </div>
+    </div>
+
+  </div>
+</div>

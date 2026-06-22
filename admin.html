@@ -1,0 +1,304 @@
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>🎮</span>
+      <span>Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item" [class.active]="activeTab==='dashboard'" (click)="setTab('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-item" [class.active]="activeTab==='users'" (click)="setTab('users')">
+        <span class="nav-icon">👥</span> Users
+      </button>
+      <button class="nav-item" [class.active]="activeTab==='games'" (click)="setTab('games')">
+        <span class="nav-icon">🎮</span> Games
+      </button>
+      <button class="nav-item" [class.active]="activeTab==='reviews'" (click)="setTab('reviews')">
+        <span class="nav-icon">⭐</span> Reviews
+      </button>
+    </nav>
+    <a routerLink="/" class="sidebar-back">← Back to Site</a>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+
+    <div class="topbar">
+      <h1 class="page-title">
+        <ng-container [ngSwitch]="activeTab">
+          <span *ngSwitchCase="'dashboard'">📊 Dashboard</span>
+          <span *ngSwitchCase="'users'">👥 User Management</span>
+          <span *ngSwitchCase="'games'">🎮 Game Management</span>
+          <span *ngSwitchCase="'reviews'">⭐ Reviews</span>
+        </ng-container>
+      </h1>
+      <div class="admin-badge">🔐 Admin</div>
+    </div>
+
+    <!-- Debug Info (remove after testing) -->
+    <div style="background: rgba(255,0,0,0.1); padding: 1rem; margin: 1rem; border-radius: 8px; font-size: 0.9rem;">
+      <strong>Debug Info:</strong><br>
+      Token: {{token() ? '✅ Present' : '❌ Missing'}}<br>
+      API URL: http://localhost:5000/api/admin<br>
+      <button style="margin-top: 0.5rem; padding: 0.5rem 1rem; cursor: pointer;" (click)="testConnection()">Test API Connection</button>
+    </div>
+
+    <!-- ══════════ DASHBOARD ══════════ -->
+    <div *ngIf="activeTab==='dashboard'" class="tab-content">
+
+      <div class="loading" *ngIf="statsLoading">⏳ Loading stats...</div>
+
+      <div class="error-box" *ngIf="statsError && !statsLoading">
+        ⚠️ {{statsError}}
+        <button class="retry-btn" (click)="loadDashboard()">🔄 Retry</button>
+      </div>
+
+      <ng-container *ngIf="stats && !statsLoading">
+        <div class="stats-grid">
+          <div class="stat-card cyan">
+            <div class="sc-icon">👥</div>
+            <div class="sc-val">{{stats.totalUsers}}</div>
+            <div class="sc-label">Total Users</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="sc-icon">🎮</div>
+            <div class="sc-val">{{stats.totalGames}}</div>
+            <div class="sc-label">Total Games</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="sc-icon">⭐</div>
+            <div class="sc-val">{{stats.totalReviews}}</div>
+            <div class="sc-label">Total Reviews</div>
+          </div>
+          <div class="stat-card green">
+            <div class="sc-icon">🏆</div>
+            <div class="sc-val">{{stats.topPlayers?.[0]?.score || 0}}</div>
+            <div class="sc-label">Top Score</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h3 class="dash-card-title">🆕 Recent Users</h3>
+            <div class="mini-list">
+              <div class="mini-item" *ngFor="let u of stats.recentUsers">
+                <div class="mini-avatar">{{u.username?.[0]?.toUpperCase() || '?'}}</div>
+                <div class="mini-info">
+                  <span class="mini-name">{{u.username}}</span>
+                  <span class="mini-sub">{{u.email}}</span>
+                </div>
+                <span class="role-badge" [class.admin]="u.role==='admin'">{{u.role}}</span>
+              </div>
+              <div class="no-data" *ngIf="!stats.recentUsers?.length">No users yet</div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <h3 class="dash-card-title">🏆 Top Players</h3>
+            <div class="mini-list">
+              <div class="mini-item" *ngFor="let p of stats.topPlayers; let i=index">
+                <div class="rank-num">{{i+1}}</div>
+                <div class="mini-info">
+                  <span class="mini-name">{{p.username}}</span>
+                </div>
+                <span class="score-val">{{p.score}} pts</span>
+              </div>
+              <div class="no-data" *ngIf="!stats.topPlayers?.length">No scores yet</div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- ══════════ USERS ══════════ -->
+    <div *ngIf="activeTab==='users'" class="tab-content">
+
+      <div class="loading" *ngIf="usersLoading">⏳ Loading users...</div>
+
+      <div class="error-box" *ngIf="usersError && !usersLoading">
+        ⚠️ {{usersError}}
+        <button class="retry-btn" (click)="loadUsers()">🔄 Retry</button>
+      </div>
+
+      <div class="table-wrap" *ngIf="!usersLoading && !usersError">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Score</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let u of users">
+              <td>
+                <div class="user-cell">
+                  <div class="tbl-avatar">{{u.username?.[0]?.toUpperCase() || '?'}}</div>
+                  {{u.username}}
+                </div>
+              </td>
+              <td class="muted">{{u.email}}</td>
+              <td><span class="role-badge" [class.admin]="u.role==='admin'">{{u.role}}</span></td>
+              <td class="cyan-text">{{u.score || 0}}</td>
+              <td class="muted">{{formatDate(u.createdAt)}}</td>
+              <td>
+                <div class="action-btns">
+                  <button class="tbl-btn role-btn" (click)="toggleRole(u)"
+                    [title]="u.role==='admin' ? 'Remove Admin' : 'Make Admin'">
+                    {{u.role==='admin' ? '👤' : '🔑'}}
+                  </button>
+                  <button class="tbl-btn del-btn" (click)="deleteUser(u)" title="Delete">🗑️</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="no-data" *ngIf="users.length===0">No users found</div>
+      </div>
+    </div>
+
+    <!-- ══════════ GAMES ══════════ -->
+    <div *ngIf="activeTab==='games'" class="tab-content">
+
+      <div class="tab-actions">
+        <button class="add-btn" (click)="openGameForm()">+ Add Game</button>
+      </div>
+
+      <div class="loading" *ngIf="gamesLoading">⏳ Loading games...</div>
+
+      <div class="error-box" *ngIf="gamesError && !gamesLoading">
+        ⚠️ {{gamesError}}
+        <button class="retry-btn" (click)="loadGames()">🔄 Retry</button>
+      </div>
+
+      <div class="table-wrap" *ngIf="!gamesLoading && !gamesError">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Genre</th>
+              <th>Developer</th>
+              <th>Price</th>
+              <th>Rating</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let g of games">
+              <td><strong>{{g.title}}</strong></td>
+              <td><span class="genre-badge">{{g.genre}}</span></td>
+              <td class="muted">{{g.developer}}</td>
+              <td class="cyan-text">{{g.price === 0 ? 'Free' : '$' + g.price}}</td>
+              <td>⭐ {{g.rating || 0}}</td>
+              <td>
+                <div class="action-btns">
+                  <button class="tbl-btn edit-btn" (click)="openGameForm(g)">✏️</button>
+                  <button class="tbl-btn del-btn" (click)="deleteGame(g)">🗑️</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="no-data" *ngIf="games.length===0">No games yet. Click "+ Add Game" to add one.</div>
+      </div>
+    </div>
+
+    <!-- ══════════ REVIEWS ══════════ -->
+    <div *ngIf="activeTab==='reviews'" class="tab-content">
+
+      <div class="loading" *ngIf="reviewsLoading">⏳ Loading reviews...</div>
+
+      <div class="error-box" *ngIf="reviewsError && !reviewsLoading">
+        ⚠️ {{reviewsError}}
+        <button class="retry-btn" (click)="loadReviews()">🔄 Retry</button>
+      </div>
+
+      <div class="table-wrap" *ngIf="!reviewsLoading && !reviewsError">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Game</th>
+              <th>Rating</th>
+              <th>Comment</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of reviews">
+              <td>{{r.user?.username || '—'}}</td>
+              <td>{{r.game?.title || '—'}}</td>
+              <td>⭐ {{r.rating}}</td>
+              <td class="muted comment-cell">{{r.comment}}</td>
+              <td class="muted">{{formatDate(r.createdAt)}}</td>
+              <td><button class="tbl-btn del-btn" (click)="deleteReview(r)">🗑️</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="no-data" *ngIf="reviews.length===0">No reviews yet</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════ GAME FORM MODAL ══════════ -->
+<div class="modal-overlay" *ngIf="showGameForm" (click)="showGameForm=false">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{editingGame ? '✏️ Edit Game' : '➕ Add New Game'}}</h2>
+      <button class="modal-close" (click)="showGameForm=false">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" [(ngModel)]="gameForm.title" placeholder="Game title" />
+        </div>
+        <div class="form-group">
+          <label>Genre *</label>
+          <select [(ngModel)]="gameForm.genre">
+            <option *ngFor="let g of genres" [value]="g">{{g}}</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea [(ngModel)]="gameForm.description" placeholder="Game description" rows="3"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Developer *</label>
+          <input type="text" [(ngModel)]="gameForm.developer" placeholder="Developer name" />
+        </div>
+        <div class="form-group">
+          <label>Publisher *</label>
+          <input type="text" [(ngModel)]="gameForm.publisher" placeholder="Publisher name" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Release Date</label>
+          <input type="date" [(ngModel)]="gameForm.releaseDate" />
+        </div>
+        <div class="form-group">
+          <label>Price ($)</label>
+          <input type="number" [(ngModel)]="gameForm.price" min="0" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="cancel-btn" (click)="showGameForm=false">Cancel</button>
+      <button class="save-btn" (click)="saveGame()">
+        {{editingGame ? 'Update Game' : 'Add Game'}}
+      </button>
+    </div>
+  </div>
+</div>

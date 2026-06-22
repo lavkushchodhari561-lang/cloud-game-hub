@@ -1,0 +1,50 @@
+<div class="game-container">
+  <div class="game-header">
+    <a routerLink="/" class="back-btn">← Back</a>
+    <h1 class="game-title">🧩 Puzzle Slider</h1>
+  </div>
+
+  <div class="game-body">
+    <div class="board">
+      <div *ngFor="let tile of tiles; let i = index" 
+           [class]="getTileClass(tile)" 
+           (click)="clickTile(i)">
+        <span *ngIf="tile !== 0">{{tile}}</span>
+      </div>
+    </div>
+
+    <div class="game-info" *ngIf="!gameStarted && !gameWon">
+      <h2>15-Puzzle Challenge</h2>
+      <p>Arrange tiles in order from 1 to 15</p>
+      <p class="hint" *ngIf="bestMoves > 0">Best: <strong>{{bestMoves}}</strong> moves</p>
+      <button class="btn-primary" (click)="startGame()">Start Game</button>
+    </div>
+
+    <div class="game-over" *ngIf="gameWon">
+      <h2 *ngIf="isNewBest">🎉 New Best!</h2>
+      <h2 *ngIf="!isNewBest">Puzzle Solved!</h2>
+      <div class="score-display">
+        <p>Moves: <strong>{{moves}}</strong></p>
+        <p>Time: <strong>{{formatTime(time)}}</strong></p>
+        <p *ngIf="bestMoves > 0">Best: <strong>{{bestMoves}}</strong> moves</p>
+      </div>
+      <button class="btn-restart" (click)="startGame()">Play Again</button>
+      <a routerLink="/" class="btn-home">Home</a>
+    </div>
+  </div>
+
+  <div class="game-stats">
+    <div class="stat-item">
+      <span class="label">Moves</span>
+      <span class="value">{{moves}}</span>
+    </div>
+    <div class="stat-item">
+      <span class="label">Time</span>
+      <span class="value">{{formatTime(time)}}</span>
+    </div>
+    <div class="stat-item">
+      <span class="label">Best</span>
+      <span class="value">{{bestMoves || '—'}}</span>
+    </div>
+  </div>
+</div>

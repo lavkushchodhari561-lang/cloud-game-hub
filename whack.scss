@@ -1,0 +1,170 @@
+.game-page {
+  min-height: calc(100vh - 65px);
+  padding: 32px 20px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(239,68,68,0.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.game-wrapper {
+  max-width: 520px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.game-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
+}
+
+.back-btn {
+  color: #64748b; text-decoration: none; font-size: 14px; font-weight: 600;
+  padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); transition: all 0.3s;
+}
+.back-btn:hover { color: #00f5ff; border-color: rgba(0,245,255,0.3); }
+
+.game-title {
+  font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900;
+  background: linear-gradient(90deg, #ef4444, #f59e0b);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.score-badge {
+  background: rgba(239,68,68,0.1); color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.25);
+  padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px;
+}
+
+.stat-item {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 12px; text-align: center;
+}
+
+.stat-label { display: block; font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.stat-val { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 900; color: #e2e8f0; }
+.stat-val.red { color: #ef4444; }
+.stat-val.gold { color: #f59e0b; }
+.stat-val.urgent { color: #ef4444; animation: pulse-glow 0.5s infinite; }
+
+/* Start / Game Over Screen */
+.start-screen {
+  text-align: center;
+  background: rgba(15,23,42,0.9);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 20px;
+  padding: 48px 24px;
+  margin-bottom: 20px;
+}
+
+.start-icon { font-size: 56px; margin-bottom: 12px; animation: float 2s ease-in-out infinite; }
+
+.start-screen h2 {
+  font-family: 'Orbitron', sans-serif; font-size: 26px; font-weight: 900;
+  color: #ef4444; margin-bottom: 12px;
+}
+
+.start-screen p { color: #64748b; font-size: 15px; margin-bottom: 24px; }
+
+.final-score {
+  font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900;
+  color: #00f5ff; margin-bottom: 8px;
+}
+
+.new-best { color: #f59e0b; font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+
+.play-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white; font-family: 'Orbitron', sans-serif;
+  font-size: 14px; font-weight: 700; letter-spacing: 1px;
+  padding: 14px 32px; border-radius: 12px; border: none; cursor: pointer; transition: all 0.3s;
+}
+.play-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(239,68,68,0.4); }
+
+/* Mole Grid */
+.mole-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.hole {
+  aspect-ratio: 1;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid rgba(255,255,255,0.06);
+  transition: border-color 0.2s;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hole:hover { border-color: rgba(239,68,68,0.3); }
+
+.mole-wrap {
+  position: absolute;
+  bottom: -100%;
+  transition: bottom 0.15s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.hole.active .mole-wrap {
+  bottom: 0;
+}
+
+.hole.hit .mole-wrap {
+  bottom: -100%;
+  transition: bottom 0.05s;
+}
+
+.mole { font-size: clamp(32px, 8vw, 52px); user-select: none; }
+
+.hole-base {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30%;
+  background: rgba(0,0,0,0.4);
+  border-radius: 0 0 50% 50%;
+}
+
+.hole.active {
+  border-color: rgba(239,68,68,0.5);
+  box-shadow: 0 0 20px rgba(239,68,68,0.2);
+}
+
+/* Timer Bar */
+.timer-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #f59e0b);
+  border-radius: 4px;
+  transition: width 1s linear, background 0.3s;
+}
+
+.timer-fill.urgent {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}

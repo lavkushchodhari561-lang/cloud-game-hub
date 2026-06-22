@@ -1,0 +1,65 @@
+<div class="game-page">
+  <div class="game-bg"></div>
+  <div class="game-wrapper animate-fade-up">
+
+    <div class="game-header">
+      <a routerLink="/" class="back-btn">← Back</a>
+      <h1 class="game-title">🔢 2048</h1>
+      <div class="scores">
+        <div class="score-box">
+          <span class="sl">SCORE</span>
+          <span class="sv">{{score}}</span>
+        </div>
+        <div class="score-box best">
+          <span class="sl">BEST</span>
+          <span class="sv">{{best}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <p class="hint">Use arrow keys or swipe to merge tiles. Reach <strong>2048!</strong></p>
+      <button class="new-btn" (click)="newGame()">New Game</button>
+    </div>
+
+    <!-- Overlays -->
+    <div class="board-wrap"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)">
+
+      <div class="board">
+        <div class="row" *ngFor="let row of grid">
+          <div class="tile" *ngFor="let val of row" [class]="getTileClass(val)">
+            {{val || ''}}
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" *ngIf="won && !keepPlaying">
+        <div class="ov-icon">🎉</div>
+        <h2>You reached 2048!</h2>
+        <button class="ov-btn" (click)="keepPlaying = true">Keep Playing</button>
+        <button class="ov-btn outline" (click)="newGame()">New Game</button>
+      </div>
+
+      <div class="overlay" *ngIf="gameOver">
+        <div class="ov-icon">😢</div>
+        <h2>Game Over!</h2>
+        <div class="ov-score">Score: {{score}}</div>
+        <button class="ov-btn" (click)="newGame()">🔄 Try Again</button>
+      </div>
+    </div>
+
+    <!-- Mobile arrows -->
+    <div class="dpad">
+      <div class="dpad-row"><button class="dpad-btn" (click)="swipe('ArrowUp')">▲</button></div>
+      <div class="dpad-row">
+        <button class="dpad-btn" (click)="swipe('ArrowLeft')">◀</button>
+        <div class="dpad-center">●</div>
+        <button class="dpad-btn" (click)="swipe('ArrowRight')">▶</button>
+      </div>
+      <div class="dpad-row"><button class="dpad-btn" (click)="swipe('ArrowDown')">▼</button></div>
+    </div>
+
+  </div>
+</div>
